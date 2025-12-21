@@ -1,0 +1,16 @@
+{
+    "name": "AceLand.Singleton.Editor",
+    "rootNamespace": "AceLand.Singleton",
+    "references": [
+        "GUID:83c3c066b0f2e39439dacdeab4348014"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
