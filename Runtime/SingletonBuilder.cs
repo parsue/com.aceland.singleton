@@ -57,7 +57,7 @@ namespace AceLand.Singleton
         {
             _existingSingletons.Clear();
 
-            var singletons = FindObjectsByType(typeof(SingletonBehaviour), FindObjectsSortMode.None)
+            var singletons = FindObjectsByType(typeof(SingletonBehaviour))
                 .AsValueEnumerable()
                 .Cast<SingletonBehaviour>();
             foreach (var singleton in singletons)
