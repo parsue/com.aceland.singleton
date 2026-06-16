@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [1.0.2] - 2026-06-16
+### Added
+- [Singleton Builder] - added processes
+### Modified
+- [Singleton Builder] - virtual functions for extending
+
 ## [1.0.1] - 2026-04-27
 ### Fixed
 - [Editor] Build issue. Editor code is including in build.
