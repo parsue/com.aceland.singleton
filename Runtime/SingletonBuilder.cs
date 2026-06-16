@@ -5,29 +5,34 @@ using ZLinq;
 
 namespace AceLand.Singleton
 {
-    public enum SingletonsExitBehaviour
-    {
-        None, KillAllSingletonObjects, 
-    }
-    
     [AddComponentMenu("AceLand/Tool/Singleton Builder")]
     public class SingletonBuilder : MonoBehaviour
     {
+        protected enum SingletonsExitBehaviour { None, KillAllSingletonObjects }
+        protected enum InitialMode { Awake, OnEnable }
+        
         [Header("Setting")]
-        [SerializeField] private SingletonBuilderProfile profile;
-        private readonly List<string> _existingSingletons = new();
+        [SerializeField] protected InitialMode initialMode;
+        [SerializeField] protected SingletonBuilderProfile profile;
 
         [Header("Scene")]
-        [SerializeField] private SingletonsExitBehaviour exitBehaviour;
+        [SerializeField] protected SingletonsExitBehaviour exitBehaviour;
         
-        private void Awake()
+        private readonly List<string> _existingSingletons = new();
+
+        protected virtual void Awake()
         {
-            HandleExistingSingletons();
-            BuildNewSingletons();
-            Finalization();
+            if (initialMode is not InitialMode.Awake) return;
+            Initial();
+        }
+        
+        protected virtual void OnEnable()
+        {
+            if (initialMode is not InitialMode.OnEnable) return;
+            Initial();
         }
 
-        private void OnDestroy()
+        protected virtual void OnDestroy()
         {
             switch (exitBehaviour)
             {
@@ -41,6 +46,25 @@ namespace AceLand.Singleton
             }
         }
 
+        protected virtual void OnBeforeInitial()
+        {
+            
+        }
+
+        protected virtual void OnAfterInitial()
+        {
+            
+        }
+
+        private void Initial()
+        {
+            OnBeforeInitial();
+            HandleExistingSingletons();
+            BuildNewSingletons();
+            Finalization();
+            OnAfterInitial();
+        }
+        
         private void RemoveSingletonsInProfile()
         {
             foreach (var singleton in profile.Singletons)
