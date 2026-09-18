@@ -27,5 +27,10 @@ namespace AceLand.Singleton
             transform.SetParent(null);
             DontDestroyOnLoad(this);
         }
+
+        protected virtual void OnDestroy()
+        {
+            Instance = null;
+        }
     }
 }

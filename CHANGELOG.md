@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.0.0] - 2026-09-18
+### Modified
+- Ready for CoreCLR, auto clearup static values
+
+---
+
 ## [1.0.2] - 2026-06-16
 ### Added
 - [Singleton Builder] - added processes
