@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using ZLinq;
 
 namespace AceLand.Singleton
 {
@@ -17,6 +16,9 @@ namespace AceLand.Singleton
 
         [Header("Scene")]
         [SerializeField] protected SingletonsExitBehaviour exitBehaviour;
+        
+        [Header("Log")]
+        [SerializeField] protected bool enableLog = true;
         
         private readonly List<string> _existingSingletons = new();
 
@@ -70,10 +72,11 @@ namespace AceLand.Singleton
             foreach (var singleton in profile.Singletons)
             {
                 var go = GameObject.Find(singleton.gameObject.name);
-                if (go == null) continue;
+                if (!go) continue;
                 
                 Destroy(go);
-                Debug.Log($"{name} is destroyed");
+                if (enableLog)
+                    Debug.Log($"<b>[Singleton Builder]</b> {name} is destroyed");
             }
         }
 
@@ -81,9 +84,9 @@ namespace AceLand.Singleton
         {
             _existingSingletons.Clear();
 
-            var singletons = FindObjectsByType(typeof(SingletonBehaviour))
-                .AsValueEnumerable()
-                .Cast<SingletonBehaviour>();
+            if (FindObjectsByType(typeof(MonoSingleton)) is not MonoSingleton[] singletons ||
+                singletons.Length == 0) return;
+            
             foreach (var singleton in singletons)
                 _existingSingletons.Add(singleton.gameObject.name);
         }
@@ -92,30 +95,35 @@ namespace AceLand.Singleton
         {
             foreach (var singleton in profile.Singletons)
             {
-                if (singleton == null)
+                if (!singleton)
                 {
-                    Debug.LogWarning($"Null Singleton is found in list");
+                    Debug.LogError("<b>[Singleton Builder]</b> Invalid Singleton is found in list");
                     continue;
                 }
+                
                 if (_existingSingletons.Contains(singleton.gameObject.name))
                 {
                     singleton.SceneInit();
-                    Debug.Log($"{singleton.gameObject.name} is existed and initialized.");
+                    if (enableLog)
+                        Debug.Log($"<b>[Singleton Builder]</b> {singleton.gameObject.name} is existed and initialized.");
                     continue;
                 }
 
                 var singletonObj = Instantiate(singleton.gameObject, Vector3.zero, Quaternion.identity, null);
                 var objectName = singleton.gameObject.name;
                 singletonObj.name = objectName;
-                singletonObj.GetComponent<SingletonBehaviour>().SceneInit();
+                singletonObj.GetComponent<MonoSingleton>().SceneInit();
                 _existingSingletons.Add(objectName);
-                Debug.Log($"{singletonObj.name} is instantiated and initialized.");
+                
+                if (enableLog)
+                    Debug.Log($"<b>[Singleton Builder]</b> {singletonObj.name} is instantiated and initialized.");
             }
         }
 
-        private static void Finalization()
+        private void Finalization()
         {
-            Debug.Log("All Singletons is Loaded.");
+            if (enableLog) 
+                Debug.Log("<b>[Singleton Builder]</b> All Singletons is Loaded.");
         }
     }
 }

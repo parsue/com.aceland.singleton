@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.1.0] - 2026-11-23
+### Modified
+- No Linq required anymore
+- Rename SingletonBehaviour to MonoSingleton. User must modify your codes.
+
 ## [3.0.0] - 2026-09-18
 ### Modified
 - Ready for CoreCLR, auto clearup static values

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace AceLand.Singleton
 {
-    public abstract class SingletonBehaviour : MonoBehaviour
+    public abstract class MonoSingleton : MonoBehaviour
     {
         public virtual void SceneInit()
         {
@@ -10,8 +10,8 @@ namespace AceLand.Singleton
         }
     }
     
-    public abstract class SingletonBehaviour<T> : SingletonBehaviour
-        where T : SingletonBehaviour<T>
+    public abstract class MonoSingleton<T> : MonoSingleton
+        where T : MonoSingleton<T>
     {
         public static T Instance { get; private set; }
 

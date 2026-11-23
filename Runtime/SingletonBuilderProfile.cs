@@ -6,9 +6,9 @@ namespace AceLand.Singleton
     [CreateAssetMenu(fileName = "Singleton Profile", menuName = "AceLand/Singleton Profile", order = 1)]
     public sealed class SingletonBuilderProfile : ScriptableObject
     {
-        [SerializeReference] private List<SingletonBehaviour> singletons;
+        [SerializeReference] private List<MonoSingleton> singletons;
 
-        public IEnumerable<SingletonBehaviour> Singletons => singletons;
+        public IEnumerable<MonoSingleton> Singletons => singletons;
         public int Count => singletons.Count;
     }
 }
