@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.1.1] - 2026-11-23
+- Added script icon to `SingletonBuilder` 
+
 ## [3.1.0] - 2026-11-23
 ### Modified
 - No Linq required anymore
