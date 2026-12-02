@@ -13,7 +13,7 @@ namespace AceLand.Singleton
         [Header("Setting")]
         [SerializeField] protected InitialMode initialMode;
         [SerializeField] protected SingletonBuilderProfile profile;
-
+        
         [Header("Scene")]
         [SerializeField] protected SingletonsExitBehaviour exitBehaviour;
         
@@ -56,6 +56,12 @@ namespace AceLand.Singleton
         protected virtual void OnAfterInitial()
         {
             
+        }
+
+        protected virtual GameObject SpawnPrefab(GameObject prefab)
+        {
+            var obj = Instantiate(prefab);
+            return obj;
         }
 
         private void Initial()
@@ -109,8 +115,10 @@ namespace AceLand.Singleton
                     continue;
                 }
 
-                var singletonObj = Instantiate(singleton.gameObject, Vector3.zero, Quaternion.identity, null);
                 var objectName = singleton.gameObject.name;
+                var singletonObj = SpawnPrefab(singleton.gameObject);
+                singletonObj.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                singletonObj.transform.SetParent(null);
                 singletonObj.name = objectName;
                 singletonObj.GetComponent<MonoSingleton>().SceneInit();
                 _existingSingletons.Add(objectName);

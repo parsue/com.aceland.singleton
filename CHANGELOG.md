@@ -4,8 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [3.1.2] - 2026-12-03
+- Added override function in Singleton Builder for overriding spawn process.
+
 ## [3.1.1] - 2026-11-23
-- Added script icon to `SingletonBuilder` 
+- Added script icon to `SingletonBuilder`.
 
 ## [3.1.0] - 2026-11-23
 ### Modified
